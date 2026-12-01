@@ -247,6 +247,22 @@ const avance=E(`(()=>{let bad=0;for(const c of COURSES){const us=courseUnits(c.i
 console.log("biais max :",Math.round(100*Math.max(...biais.map(b=>b.lg))),"% | questions en avance :",avance);
 if(avance)ko(avance+" questions portent sur une leçon pas encore faite");
 /* le contenu n a pas bouge */
+
+/* 01/12/2026 : un jeu sans assez de matiere etudiee s affiche verrouille, avec sa jauge */
+{ const st=E(`(()=>{ const c=S.active; S.active='MRC'; const sv=JSON.stringify(S.courses.MRC.lessons), si=JSON.stringify(S.items);
+    S.courses.MRC.lessons={}; S.items={}; setTab('review');
+    const html=(document.getElementById('reviewbody')||{}).innerHTML||'';
+    const r={lock:(html.match(/arc-glock"/g)||[]).length, ready:arcGameReady('eclair'), exam:html.includes("arcGame('exam')")};
+    arcGameLocked('boss'); r.modal=/Faire la prochaine leçon|Fermer/.test(document.body.innerHTML); closeModal();
+    r.plural=!/Encore 1 [a-z]+s /.test(html);
+    S.courses.MRC.lessons=JSON.parse(sv); S.items=JSON.parse(si); S.active=c; setTab('path'); return JSON.stringify(r); })()`);
+  const r=JSON.parse(st); console.log("jeux verrouilles :",st);
+  if(r.lock<5)ko("jeux verrouilles : "+r.lock+" tuiles au lieu de 5 sans rien etudie");
+  if(r.ready)ko("Eclair pret sans aucune lecon faite");
+  if(!r.exam)ko("l examen blanc doit rester ouvert");
+  if(!r.modal)ko("la fenetre du jeu verrouille ne s ouvre pas");
+  if(!r.plural)ko("accord du pluriel faux sur une tuile verrouillee");
+}
 console.log("cours :",E("COURSES.length"),"| unités :",E("UNITS.length"),"| exercices :",E("EXOS.length"));
 
 console.log("\nERREURS:",errs.length,errs.slice(0,8));

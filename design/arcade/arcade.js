@@ -81,6 +81,7 @@
     profil:`<circle cx="12" cy="7.8" r="4.4" ${W}/><path d="M3.6 21a8.4 8.4 0 0 1 16.8 0z" ${W}/>`,
     missions:`<rect x="4" y="3.4" width="16" height="18.2" rx="3" ${W}/><path d="M9 2.4h6v2.8H9z" ${W}/><path d="m7.6 10.2 1.4 1.4 2.4-2.6M13.6 10.3h3M7.6 16.2 9 17.6l2.4-2.6M13.6 16.3h3" ${DS}/>`,
     habitudes:`<rect x="3" y="4.6" width="18" height="16.6" rx="3.2" ${W}/><path d="M7.6 2.6v4M16.4 2.6v4" ${WS}/><path d="M3 9.5h18" ${DS} stroke-width="1.2"/><path d="m8.4 15 2.4 2.4 4.8-5" ${DS} stroke-width="2"/>`,
+    cadenas:`<path d="M7.4 10.6V7.8a4.6 4.6 0 0 1 9.2 0v2.8" ${WS} stroke-width="2.4"/><rect x="4.4" y="10.2" width="15.2" height="11.4" rx="3" ${W}/><circle cx="12" cy="15.2" r="1.6" ${D}/><path d="M12 16.4v2" ${DS} stroke-width="2"/>`,
     erreurs:`<circle cx="12" cy="12" r="9.2" ${W}/><path d="M12 6.8v6.4" ${DS} stroke-width="2.4"/><circle cx="12" cy="16.9" r="1.4" ${D}/>`,
     cours:`<rect x="3" y="4" width="5" height="17" rx="1.4" ${W}/><rect x="9.4" y="2.6" width="5" height="18.4" rx="1.4" ${W} opacity=".6"/><path d="m15.4 5.6 4.3-1.1 3.3 15.2-4.4 1z" ${W}/><path d="M4.5 8h2M4.5 17h2M10.9 7h2" ${DS} stroke-width="1.4"/>`,
     lecon:`<path d="M11.2 6.3C9.5 4.9 7 4.2 4.3 4.2c-.7 0-1.3.6-1.3 1.3v11.9c0 .7.6 1.3 1.3 1.3 2.6 0 4.9.7 6.9 2.1z" ${W}/><path d="M12.8 6.3c1.7-1.4 4.2-2.1 6.9-2.1.7 0 1.3.6 1.3 1.3v11.9c0 .7-.6 1.3-1.3 1.3-2.6 0-4.9.7-6.9 2.1z" ${W} opacity=".7"/>`,
@@ -189,9 +190,11 @@
       ${calib?"":resumeCard()}
       ${chestRow()}
       <div class="arc-sec"><span>Au programme</span></div>
-      ${play("#9B51E0","#7A3BB5","eclair","Éclair 60 s","Paires express, combo à battre",xpTag(20),"arcGame('eclair')")}
-      ${play("#1899D6","#10729F","rappels","Rappels",due?due+" notion"+(due>1?"s":"")+" à revoir avant oubli":"Rien à revoir, tout est frais",xpTag(12),"startPractice('review')")}
-      ${play("#C7478F","#93306A","boss","Boss du module","Bats le Diable pour un coffre légendaire",aimg("legendaire",38),"arcGame('boss')")}
+      ${gameReady("eclair")?play("#9B51E0","#7A3BB5","eclair","Éclair 60 s","Paires express, combo à battre",xpTag(20),"arcGame('eclair')")
+        :gameReady("vf")?play("#D9731A","#A5530C","vf","Vrai ou faux","60 secondes, glisse les cartes",xpTag(15),"arcGame('vf')")
+        :(nextLessonExists()?play("#58CC02","#46A302","lecon","Prochaine leçon","Elle débloque aussi les jeux",xpTag(30),"arcResume()"):"")}
+      ${due?play("#1899D6","#10729F","rappels","Rappels",due+" notion"+(due>1?"s":"")+" à revoir avant oubli",xpTag(12),"startPractice('review')"):""}
+      ${gameReady("boss")?play("#C7478F","#93306A","boss","Boss du module","Bats le Diable pour un coffre légendaire",aimg("legendaire",38),"arcGame('boss')"):""}
       ${play("#E5484D","#B3363A","examen","Examen blanc","Facile · Moyen · Difficile",ico("chrono",30),"setTab('exam')")}`;
   }
   function pathView(){ return (S.settings&&S.settings.pathView)==="snake"?"snake":"cards"; }
@@ -534,8 +537,35 @@
       title:win?"Duel gagné !":egal?"Égalité":"Duel perdu",sub:"Toi "+G.me+" · "+G.rv.n+" "+G.him,
       stats:[["+"+xp,"XP","var(--gold)"],[win?"+10":"0","gemmes","var(--blue)"],[G.me+" / "+G.q.length,"justes","var(--green)"]]});
   };
+  /* 01/12/2026 : un jeu qui ne peut pas demarrer s affiche verrouille, avec
+     sa jauge (ce qui est deja etudie sur ce qu il faut), au lieu d une tuile
+     coloree qui repond « pas encore assez » au toucher. Memes seuils que les
+     fonctions de depart ci-dessus.                                          */
+  function gameNeed(k){
+    if(k==="eclair"){ const vu=new Set(); pool(e=>e.t==="match"&&Array.isArray(e.p)).forEach(e=>e.p.forEach(p=>{ const a=String(p[0]), b=String(p[1]); if(a.length<=70&&b.length<=90)vu.add(a); })); return {have:vu.size,need:5,quoi:["paire","paires"]}; }
+    if(k==="vf")return {have:pool(e=>e.t==="tf"&&typeof e.a==="boolean").length,need:5,quoi:["affirmation vrai ou faux","affirmations vrai ou faux"]};
+    if(k==="frise")return {have:pool(e=>e.t==="order"&&Array.isArray(e.it)&&e.it.length>=3&&e.it.length<=7).length,need:1,quoi:["exercice de remise en ordre","exercices de remise en ordre"]};
+    if(k==="boss"||k==="duel")return {have:pool(CHOIX).length,need:5,quoi:["question à choix","questions à choix"]};
+    return {have:1,need:1,quoi:["",""]};
+  }
+  const qte=(n,q)=>n+" "+q[n>1?1:0];
+  const gameReady=k=>{ const n=gameNeed(k); return n.have>=n.need; };
+  window.arcGameReady=gameReady;
+  const GNOM={eclair:"Éclair 60 s",vf:"Vrai ou faux",frise:"Frise",boss:"Boss du module",duel:"Duel de ligue"};
+  window.arcGameLocked=function(k){
+    const n=gameNeed(k), nx=nextLessonExists();
+    openModal(`<div style="display:flex;justify-content:center;margin-bottom:8px">${tileG("cadenas",64,"#3A3A6A")}</div>
+      <h2 class="arc-h" style="margin:0 0 6px">${esc(GNOM[k]||"Ce jeu")} arrive bientôt</h2>
+      <p style="margin:0 0 12px">Ce jeu ne pioche que dans ce que tu as déjà étudié. Il lui faut ${qte(n.need,n.quoi)}, tu en as ${Math.min(n.have,n.need)} pour l'instant dans ${esc(cName())}.</p>
+      <div class="arc-glock-bar" style="margin:0 0 16px"><i style="width:${Math.round(100*Math.min(1,n.have/n.need))}%"></i></div>
+      ${nx?`<button class="btn" onclick="closeModal();arcResume()">Faire la prochaine leçon</button><div style="height:8px"></div>`:""}
+      <button class="btn ghost" onclick="closeModal()">Fermer</button>`);
+  };
   function gamesHTML(){
-    const t=(bg,sh,i,n,s,k)=>`<button class="arc-gtile" type="button" style="background:${bg};--sh:${sh}" onclick="arcGame('${k}')">${tileG(i,48)}<b>${n}</b><span>${s}</span></button>`;
+    const t=(bg,sh,i,n,s,k)=>{
+      if(k!=="exam"&&!gameReady(k)){ const g=gameNeed(k);
+        return `<button class="arc-gtile arc-glock" type="button" style="--sh:#1E1E44" onclick="arcGameLocked('${k}')" aria-label="${n}, verrouillé">${tileG("cadenas",48,bg)}<b>${n}</b><span>Encore ${qte(g.need-g.have,g.quoi)} à étudier</span><span class="arc-glock-bar"><i style="width:${Math.round(100*g.have/g.need)}%;background:${bg}"></i></span></button>`; }
+      return `<button class="arc-gtile" type="button" style="background:${bg};--sh:${sh}" onclick="arcGame('${k}')">${tileG(i,48)}<b>${n}</b><span>${s}</span></button>`; };
     return `<div class="arc-games">
       ${t("#9B51E0","#7A3BB5","eclair","Éclair 60 s","Relie les paires, bats ton record","eclair")}
       ${t("#D9731A","#A5530C","vf","Vrai ou faux","Glisse les cartes à toute vitesse","vf")}
