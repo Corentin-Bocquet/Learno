@@ -702,3 +702,25 @@ body.theme-light .arc-soltab .r span:first-child,body.theme-light .arc-solbin b,
 .cph{opacity:.45}
 @keyframes ccBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){ .cc{animation:none} }
+
+/* ---------- 01/12/2026 : finitions ---------- */
+/* jeux verrouilles : la tuile dit ce qui manque au lieu de refuser au toucher */
+.arc-gtile.arc-glock{background:var(--card);border:2px solid var(--line);color:var(--dim)}
+.arc-gtile.arc-glock b{color:#fff;opacity:.85}
+.arc-glock-bar{display:block;height:8px;border-radius:99px;background:var(--card2,#2A2A55);overflow:hidden;margin-top:auto}
+.arc-glock-bar i{display:block;height:100%;border-radius:99px;background:var(--blue);min-width:8px}
+/* pastilles de cours et de statistiques : la police de l interface, pas celle
+   des tuiles de formule (qui gardent leur chasse fixe) */
+body.arcade .chip:not([id^="tk"]):not(.eqline *){font-family:var(--font,inherit)}
+/* connexion sur telephone : le titre ne passe plus sous la vague */
+@media(max-width:900px){ body.arcade .auth-art{padding-bottom:62px} }
+@media(max-width:900px) and (max-height:700px){ body.arcade .auth-art{padding-bottom:42px} }
+/* accueil (objectif quotidien) : centre quand tout tient, jamais rogne en haut */
+body.arcade #sc-onboard .scroll{justify-content:flex-start!important}
+body.arcade #sc-onboard .scroll>:first-child{margin-top:auto}
+body.arcade #sc-onboard .scroll>:last-child{margin-bottom:auto}
+/* accueil : ni barre du bas (elle couvrait « Je m engage ») ni barre du haut */
+body.arcade:has(#sc-onboard.on) #mtabs,body.arcade:has(#sc-onboard.on) #mtop{display:none!important}
+body.arcade #sc-onboard .scroll{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+/* sur l accueil, le message passe en haut pour ne pas couvrir « Je m engage » */
+body.arcade:has(#sc-onboard.on) .toast{top:calc(14px + env(safe-area-inset-top));bottom:auto}
