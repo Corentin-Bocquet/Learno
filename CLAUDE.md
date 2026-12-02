@@ -122,6 +122,13 @@ On retient ce qu'on a vécu. Chaque guide doit contenir :
 - Divisions de ligue : trophées en métal coloré (`trophySVG`), plus ornés à chaque palier.
 - Coffres : chaque ouverture joue une animation (`arcChestFX`) aux couleurs du coffre (matin, soir, légendaire, quête).
 - Série : l'affichage retombe à 0 après un vrai jour manqué ; un jour sauvé par un gel est noté (`S.gelDays`) et montré.
+- Jeux (02/12/2026) : un jeu qui n'a pas assez de matière étudiée s'affiche verrouillé avec sa jauge (`gameNeed`),
+  jamais une tuile colorée qui refuse au toucher. « Au programme » ne propose que des jeux jouables. Jeu **Calcul** :
+  5 exercices `num` déjà étudiés au pavé (arrondi à 0,5 % accepté), pour les cours chiffrés. Tout nouveau jeu passe
+  par `gameNeed` et `GNOM`.
+- Apparence (Profil, Réglages, `S.settings.look`) : ambiance du fond (`AMB`), taille du texte, animations réduites
+  (`body.arc-calme`), thème, sons. Les couleurs de sens (vert juste, rouge faux) ne changent jamais.
+- Barre latérale du PC : mêmes tuiles verre liquide que le téléphone. Les compteurs ne sont que dans la barre du haut.
 - Le masque de lancement (`DESIGN:ARCADE:TETE`, injecté dans `<head>` par `tools/design.py`) cache
   l'ancien design tant que la couche Arcade n'est pas installée.
 
