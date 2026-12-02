@@ -31148,6 +31148,37 @@ body.arcade:has(#sc-onboard.on) #mtabs,body.arcade:has(#sc-onboard.on) #mtop{dis
 body.arcade #sc-onboard .scroll{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 /* sur l accueil, le message passe en haut pour ne pas couvrir « Je m engage » */
 body.arcade:has(#sc-onboard.on) .toast{top:calc(14px + env(safe-area-inset-top));bottom:auto}
+
+/* ---------- 02/12/2026 : jeu Calcul, barre laterale du PC ---------- */
+.arc-games>.arc-gtile:last-child{grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;gap:12px}
+.arc-games>.arc-gtile:last-child .arc-glass{margin-bottom:0}
+.arc-games>.arc-gtile:last-child span:last-child{margin-left:auto;text-align:right}
+.arc-cin{margin:14px 0;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:14px;text-align:center;
+  font-family:var(--arc-font);font-size:30px;font-weight:800;min-height:64px;font-variant-numeric:tabular-nums}
+.arc-cin .ph{color:var(--dim);font-size:18px;font-weight:700}
+.arc-cin.good{border-color:var(--green);color:var(--green-l,#8EE33A)}
+.arc-cin.bad{border-color:var(--red);color:#FF8A8A}
+.arc-cpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.arc-cpad button{height:54px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--txt);
+  font-family:var(--arc-font);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.arc-cpad button:active{transform:translateY(2px);border-bottom-width:2px}
+/* barre laterale : tuiles verre liquide, comme le telephone */
+body.arcade #side .navitem .ic{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none}
+body.arcade #side .navitem{gap:12px;align-items:center}
+/* colonne de droite : les compteurs sont deja dans la barre du haut */
+body.arcade #rail>.card:first-child{display:none!important}
+/* ---------- panneau Apparence ---------- */
+.arc-lk{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;text-align:left}
+.arc-lk>b{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim)}
+.arc-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--bg2);border:2px solid var(--line)}
+.arc-seg button{flex:1 1 0;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--dim);font-size:14px;font-weight:900}
+.arc-seg button.on{background:var(--card2);color:var(--txt);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.arc-amb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.arc-amb button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--dim);font-size:11.5px;font-weight:900}
+.arc-amb button i{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+.arc-amb button.on{border-color:var(--blue);color:var(--txt)}
+/* animations reduites, sur demande (en plus du reglage du systeme) */
+body.arc-calme *,body.arc-calme *::before,body.arc-calme *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 /* ---------- examen pratique (13/10/2026) ---------- */
 .pex-card{border-color:var(--red);background:rgba(229,72,77,.07);margin-top:14px}
 .pex-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
@@ -32523,6 +32554,7 @@ window.ARC_MFAUX={
     profil:`<circle cx="12" cy="7.8" r="4.4" ${W}/><path d="M3.6 21a8.4 8.4 0 0 1 16.8 0z" ${W}/>`,
     missions:`<rect x="4" y="3.4" width="16" height="18.2" rx="3" ${W}/><path d="M9 2.4h6v2.8H9z" ${W}/><path d="m7.6 10.2 1.4 1.4 2.4-2.6M13.6 10.3h3M7.6 16.2 9 17.6l2.4-2.6M13.6 16.3h3" ${DS}/>`,
     habitudes:`<rect x="3" y="4.6" width="18" height="16.6" rx="3.2" ${W}/><path d="M7.6 2.6v4M16.4 2.6v4" ${WS}/><path d="M3 9.5h18" ${DS} stroke-width="1.2"/><path d="m8.4 15 2.4 2.4 4.8-5" ${DS} stroke-width="2"/>`,
+    calcul:`<rect x="4" y="2.4" width="16" height="19.2" rx="3.2" ${W}/><rect x="7" y="5.2" width="10" height="4" rx="1.2" ${D}/><path d="M8.4 13h.01M12 13h.01M15.6 13h.01M8.4 17h.01M12 17h.01M15.6 17h.01" ${DS} stroke-width="2.6"/>`,
     cadenas:`<path d="M7.4 10.6V7.8a4.6 4.6 0 0 1 9.2 0v2.8" ${WS} stroke-width="2.4"/><rect x="4.4" y="10.2" width="15.2" height="11.4" rx="3" ${W}/><circle cx="12" cy="15.2" r="1.6" ${D}/><path d="M12 16.4v2" ${DS} stroke-width="2"/>`,
     erreurs:`<circle cx="12" cy="12" r="9.2" ${W}/><path d="M12 6.8v6.4" ${DS} stroke-width="2.4"/><circle cx="12" cy="16.9" r="1.4" ${D}/>`,
     cours:`<rect x="3" y="4" width="5" height="17" rx="1.4" ${W}/><rect x="9.4" y="2.6" width="5" height="18.4" rx="1.4" ${W} opacity=".6"/><path d="m15.4 5.6 4.3-1.1 3.3 15.2-4.4 1z" ${W}/><path d="M4.5 8h2M4.5 17h2M10.9 7h2" ${DS} stroke-width="1.4"/>`,
@@ -32634,6 +32666,7 @@ window.ARC_MFAUX={
       <div class="arc-sec"><span>Au programme</span></div>
       ${gameReady("eclair")?play("#9B51E0","#7A3BB5","eclair","Éclair 60 s","Paires express, combo à battre",xpTag(20),"arcGame('eclair')")
         :gameReady("vf")?play("#D9731A","#A5530C","vf","Vrai ou faux","60 secondes, glisse les cartes",xpTag(15),"arcGame('vf')")
+        :gameReady("calc")?play("#0E9AA7","#0A7680","calcul","Calcul","5 calculs déjà vus, au pavé",xpTag(30),"arcGame('calc')")
         :(nextLessonExists()?play("#58CC02","#46A302","lecon","Prochaine leçon","Elle débloque aussi les jeux",xpTag(30),"arcResume()"):"")}
       ${due?play("#1899D6","#10729F","rappels","Rappels",due+" notion"+(due>1?"s":"")+" à revoir avant oubli",xpTag(12),"startPractice('review')"):""}
       ${gameReady("boss")?play("#C7478F","#93306A","boss","Boss du module","Bats le Diable pour un coffre légendaire",aimg("legendaire",38),"arcGame('boss')"):""}
@@ -32782,11 +32815,11 @@ window.ARC_MFAUX={
   const head=stats=>`<div class="arc-ghead"><button class="lquit" type="button" onclick="arcQuit()" aria-label="Quitter le jeu">${ico("cross",24,"var(--dim)")}</button>
     <div class="arc-gstats">${stats}</div></div>`;
   window.arcGame=function(k){
-    stop(); const f={eclair:eclairStart,vf:vfStart,frise:friseStart,boss:bossStart,duel:duelStart}[k];
+    stop(); const f={eclair:eclairStart,vf:vfStart,frise:friseStart,boss:bossStart,duel:duelStart,calc:calcStart}[k];
     if(!f)return; if(f()===false){ G=null; return; }
     show("game"); paint();
   };
-  function paint(){ if(!G)return; ({eclair:eclairPaint,vf:vfPaint,frise:frisePaint,boss:bossPaint,duel:duelPaint})[G.k](); }
+  function paint(){ if(!G)return; ({eclair:eclairPaint,vf:vfPaint,frise:frisePaint,boss:bossPaint,duel:duelPaint,calc:calcPaint})[G.k](); }
   function endScreen(o){
     stop(); const b=body(); if(!b)return;
     const A0=ARC(); if(o.rec!=null){ const r=A0.rec[G.k]||0; o.newRec=o.rec>r; if(o.newRec)A0.rec[G.k]=o.rec; save(); }
@@ -32911,6 +32944,50 @@ window.ARC_MFAUX={
         sub:G.ok+" frise"+(G.ok>1?"s":"")+" sur "+G.rounds.length+" dans le bon ordre",stats:[["+"+xp,"XP","var(--gold)"],[G.ok+" / "+G.rounds.length,"justes","var(--green)"]]}); return; }
     friseRound(); frisePaint(); };
 
+
+  /* --- Calcul (01/12/2026) : 5 calculs deja etudies, au pave numerique.
+     Pensé pour les cours chiffres (MRC, Patrimoine...) dont les premiers
+     modules n ont presque pas de questions a choix. Un arrondi juste a
+     0,5 % pres est accepte, comme dans les lecons.                        */
+  const calcPool=()=>pool(e=>e.t==="num"&&typeof e.a==="number"&&isFinite(e.a));
+  function calcStart(){
+    const p=calcPool(); if(p.length<3){ toast("Pas encore assez de calculs dans ce cours."); return false; }
+    G={k:"calc",q:shuffle(p).slice(0,5),i:0,ok:0,val:"",res:null,t0:Date.now()};
+  }
+  const numParse=v=>{ const x=parseFloat(String(v).replace(/[\s\u202f\u00a0]/g,"").replace(",",".")); return isFinite(x)?x:NaN; };
+  const numOk=(ex,v)=>{ const x=numParse(v); if(!isFinite(x))return false; const tol=Math.max(ex.tol||.01,Math.abs(ex.a)*.005);
+    return Math.abs(x-ex.a)<=tol||(Array.isArray(ex.alt)&&ex.alt.some(a=>Math.abs(x-a)<=tol)); };
+  const fmtN=n=>{ const r=Math.round(n*100)/100; return r.toLocaleString("fr-FR"); };
+  function calcPaint(){
+    const ex=G.q[G.i], done=G.res!=null;
+    const keys=["7","8","9","4","5","6","1","2","3",",","0","del"];
+    body().innerHTML=`<div class="arc-calcg">`+head(`<span style="color:var(--blue)">${glyph("calcul",18)} ${G.i+1} / ${G.q.length}</span><span style="color:var(--green)">${G.ok} juste${G.ok>1?"s":""}</span>`)
+      +`<div class="arc-gbody"><div class="arc-q">${ex.ctx?`<div class="muted" style="font-size:13px;margin-bottom:6px">${esc(court(ex.ctx,260))}</div>`:""}${esc(ex.q)}</div>
+      <div class="arc-cin ${done?(G.res?"good":"bad"):""}">${esc(G.val)||`<span class="ph">Ta réponse</span>`}</div>
+      ${done?`<div class="arc-foot"><div class="arc-flash" style="text-align:left;margin-top:0">${G.res?"Juste.":"Réponse attendue : <b>"+fmtN(ex.a)+"</b>."} ${esc(court(ex.w,220))}</div>
+        <button class="btn" onclick="arcCalcNext()">Continuer</button></div>`
+      :`<div class="arc-cpad">${keys.map(k=>`<button type="button" onclick="arcCalcKey('${k}')" aria-label="${k==="del"?"Effacer":k}">${k==="del"?'<svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 2h15a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 23 18H8L1.5 10z"/><path d="m12 6.5 7 7m0-7-7 7"/></svg>':k}</button>`).join("")}</div>
+        <div style="display:flex;gap:10px;margin-top:12px"><button class="btn ghost" style="flex:1" onclick="arcCalcKey('neg')">+/-</button>
+        <button class="btn ghost" style="flex:1" onclick="arcCalcSkip()">Passer</button>
+        <button class="btn" style="flex:1.4" ${G.val?"":"disabled"} onclick="arcCalcCheck()">Vérifier</button></div>`}
+      </div></div>`;
+  }
+  window.arcCalcKey=function(k){ if(!G||G.k!=="calc"||G.res!=null)return; let v=G.val;
+    if(k==="del")v=v.slice(0,-1); else if(k==="neg")v=v.startsWith("-")?v.slice(1):"-"+v; else if(k===","){ if(!v.includes(","))v=(v===""||v==="-"?v+"0":v)+","; } else if(v.replace(/[-,]/g,"").length<12)v+=k;
+    G.val=v; sfx("click"); calcPaint(); };
+  window.arcCalcCheck=function(){ if(!G||G.k!=="calc"||G.res!=null||!G.val)return; const ex=G.q[G.i]; G.res=numOk(ex,G.val); grade(ex,G.res,S.active);
+    if(G.res){ G.ok++; sfx("correct"); buzz(20); } else { sfx("wrong"); buzz([30,40,30]); } calcPaint(); };
+  window.arcCalcSkip=function(){ if(!G||G.k!=="calc"||G.res!=null)return; const ex=G.q[G.i]; G.res=false; grade(ex,false,S.active); calcPaint(); };
+  window.arcCalcNext=function(){ if(!G||G.k!=="calc"||G.over)return;
+    if(G.i+1>=G.q.length){ const xp=award(G.ok*6,G.ok===G.q.length?5:1), s=Math.round((Date.now()-G.t0)/1000);
+      endScreen({big:G.ok+"/"+G.q.length,title:G.ok===G.q.length?"Sans faute !":G.ok>=G.q.length/2?"Bien calculé":"Encore un tour ?",
+        sub:G.ok===G.q.length?"Tous tes calculs tombent juste.":"Tes erreurs sont déjà dans tes rappels.",rec:G.ok,
+        stats:[["+"+xp,"XP","var(--gold)"],[Math.floor(s/60)+" min "+(s%60)+" s","temps","var(--blue)"]],win:G.ok>=G.q.length/2}); return; }
+    G.i++; G.val=""; G.res=null; calcPaint(); };
+  window.addEventListener("keydown",e=>{ if(!G||G.k!=="calc"||G.over)return; if(/^[0-9]$/.test(e.key))arcCalcKey(e.key);
+    else if(e.key===","||e.key===".")arcCalcKey(","); else if(e.key==="Backspace")arcCalcKey("del"); else if(e.key==="-")arcCalcKey("neg");
+    else if(e.key==="Enter"){ if(G.res!=null)arcCalcNext(); else arcCalcCheck(); } });
+
   /* --- questions a choix communes au boss et au duel --- */
   function qHTML(ex,fn){
     if(!G.opt){ G.opt=ex.t==="tf"?[true,false]:shuffle(ex.o.map((_,k)=>k)); }
@@ -32988,12 +33065,13 @@ window.ARC_MFAUX={
     if(k==="vf")return {have:pool(e=>e.t==="tf"&&typeof e.a==="boolean").length,need:5,quoi:["affirmation vrai ou faux","affirmations vrai ou faux"]};
     if(k==="frise")return {have:pool(e=>e.t==="order"&&Array.isArray(e.it)&&e.it.length>=3&&e.it.length<=7).length,need:1,quoi:["exercice de remise en ordre","exercices de remise en ordre"]};
     if(k==="boss"||k==="duel")return {have:pool(CHOIX).length,need:5,quoi:["question à choix","questions à choix"]};
+    if(k==="calc")return {have:calcPool().length,need:3,quoi:["calcul","calculs"]};
     return {have:1,need:1,quoi:["",""]};
   }
   const qte=(n,q)=>n+" "+q[n>1?1:0];
   const gameReady=k=>{ const n=gameNeed(k); return n.have>=n.need; };
   window.arcGameReady=gameReady;
-  const GNOM={eclair:"Éclair 60 s",vf:"Vrai ou faux",frise:"Frise",boss:"Boss du module",duel:"Duel de ligue"};
+  const GNOM={calc:"Calcul",eclair:"Éclair 60 s",vf:"Vrai ou faux",frise:"Frise",boss:"Boss du module",duel:"Duel de ligue"};
   window.arcGameLocked=function(k){
     const n=gameNeed(k), nx=nextLessonExists();
     openModal(`<div style="display:flex;justify-content:center;margin-bottom:8px">${tileG("cadenas",64,"#3A3A6A")}</div>
@@ -33014,6 +33092,7 @@ window.ARC_MFAUX={
       ${t("#3F6FD8","#2A50A8","frise","Frise","Remets les étapes dans l'ordre","frise")}
       ${t("#C7478F","#93306A","boss","Boss du module","Bats le Diable, gagne un coffre","boss")}
       ${t("#1E9E6A","#157650","duel","Duel de ligue","Affronte ton rival direct","duel")}
+      ${t("#0E9AA7","#0A7680","calcul","Calcul","5 calculs au pavé, sans QCM","calc")}
       ${t("#E5484D","#B3363A","examen","Examen blanc","Trois niveaux, chrono","exam")}</div>`;
   }
   const __game=window.arcGame;
@@ -33145,6 +33224,10 @@ window.ARC_MFAUX={
        VoiceOver (aria-label) et apparait au survol (title). */
     mt.innerHTML=main.map(t=>`<button class="navitem${t.id===TAB?" on":""}" data-tab="${t.id}" type="button" aria-label="${esc(t.nm)}" title="${esc(t.nm)}"><span class="ic">${glyph(NAVG[t.id]||"plus",28)}</span></button>`).join("")
       +`<button class="navitem${reste.some(t=>t.id===TAB)?" on":""}" id="arc-more" type="button" onclick="moreTabs()" aria-label="Plus" title="Plus"><span class="ic">${glyph("plus",28)}</span></button>`;
+    /* barre laterale (PC, tele) : memes icones verre liquide que le telephone */
+    const side=document.getElementById("side");
+    if(side)side.querySelectorAll(".navitem[data-tab]").forEach(b=>{ const id=b.dataset.tab, ic=b.querySelector(".ic");
+      if(ic&&!ic.dataset.arc){ ic.dataset.arc="1"; ic.innerHTML=tileG(NAVG[id]||"plus",36,NAVC[id]); } });
     if(typeof bindNav==="function")bindNav();
   }
   function arcMoreTabs(){
@@ -33430,6 +33513,51 @@ window.ARC_MFAUX={
   window.arcLessonGate=lessonGate;
 
   /* ---------------- 8. BRANCHEMENTS ---------------- */
+
+  /* ---------------- 7 septies. APPARENCE (02/12/2026) ----------------
+     Un seul panneau, range dans Profil, Reglages : ambiance du fond, taille
+     du texte, animations, theme. Les couleurs de sens (vert juste, rouge
+     faux) ne changent jamais. Reglages dans S.settings.look.               */
+  const AMB={marine:{n:"Marine",bg:"#141432",bg2:"#1C1C44",card:"#22224A",card2:"#2B2B5C",line:"#3A3A6E"},
+    nuit:{n:"Nuit",bg:"#08080F",bg2:"#101019",card:"#17172A",card2:"#20203A",line:"#30304F"},
+    prune:{n:"Prune",bg:"#1D1230",bg2:"#261840",card:"#2F1F4E",card2:"#3A285E",line:"#523A7E"},
+    foret:{n:"Forêt",bg:"#0E2220",bg2:"#132C29",card:"#193834",card2:"#204540",line:"#2F5E57"},
+    ocean:{n:"Océan",bg:"#0B1E33",bg2:"#102841",card:"#16324F",card2:"#1D3E60",line:"#2C5680"}};
+  const TAILLES={n:{n:"Normal",z:1},g:{n:"Grand",z:1.1},tg:{n:"Très grand",z:1.2}};
+  function look(){ S.settings=S.settings||{}; const l=S.settings.look=S.settings.look||{}; if(!AMB[l.amb])l.amb="marine"; if(!TAILLES[l.fs])l.fs="n"; if(l.motion!=="reduit")l.motion="normal"; return l; }
+  function applyLook(){
+    const l=look(), a=AMB[l.amb], st=document.getElementById("arc-look")||document.head.appendChild(Object.assign(document.createElement("style"),{id:"arc-look"}));
+    st.textContent=(l.amb==="marine"?"":`html body.arcade:not(.theme-light){--bg:${a.bg};--bg2:${a.bg2};--card:${a.card};--card2:${a.card2};--line:${a.line};background:${a.bg}}`)
+      +(TAILLES[l.fs].z!==1?`body.arcade #center .scroll,body.arcade #rail{zoom:${TAILLES[l.fs].z}}`:"");
+    document.body.classList.toggle("arc-calme",l.motion==="reduit");
+    const m=document.querySelector('meta[name="theme-color"]'); if(m&&S.settings.theme!=="light")m.setAttribute("content",a.bg);
+  }
+  window.arcApplyLook=applyLook;
+  function lookHTML(){
+    const l=look(), clair=S.settings.theme==="light";
+    const seg=(k,opts,cur)=>`<div class="arc-seg">${opts.map(([v,n])=>`<button type="button" class="${v===cur?"on":""}" aria-pressed="${v===cur}" onclick="arcLook('${k}','${v}')">${n}</button>`).join("")}</div>`;
+    return `<h2 class="arc-h" style="margin:0 0 4px;text-align:left">Apparence</h2>
+      <p class="muted" style="margin:0 0 14px;font-size:13.5px">Tout s'applique tout de suite et te suit sur tes appareils.</p>
+      <div class="arc-lk"><b>Thème</b>${seg("theme",[["dark","Sombre"],["light","Clair"]],clair?"light":"dark")}</div>
+      <div class="arc-lk"><b>Ambiance${clair?' <span class="muted" style="font-weight:700">(thème sombre)</span>':""}</b><div class="arc-amb">${Object.entries(AMB).map(([k,a])=>
+        `<button type="button" class="${k===l.amb?"on":""}" aria-pressed="${k===l.amb}" onclick="arcLook('amb','${k}')"><i style="background:linear-gradient(135deg,${a.bg} 0 50%,${a.card} 50%)"></i>${a.n}</button>`).join("")}</div></div>
+      <div class="arc-lk"><b>Taille du texte</b>${seg("fs",Object.entries(TAILLES).map(([k,t])=>[k,t.n]),l.fs)}</div>
+      <div class="arc-lk"><b>Animations</b>${seg("motion",[["normal","Normales"],["reduit","Réduites"]],l.motion)}</div>
+      <div class="arc-lk"><b>Sons et vibrations</b>${seg("sv",[["1","Activés"],["0","Coupés"]],S.settings.sound||S.settings.haptics?"1":"0")}</div>
+      <button class="btn ghost" style="margin-top:6px" onclick="arcLook('reset','1')">Revenir aux réglages d'origine</button>
+      <div style="height:8px"></div><button class="btn" onclick="closeModal()">Terminé</button>`;
+  }
+  window.arcLookOpen=function(){ openModal(lookHTML()); };
+  window.arcLook=function(k,v){ const l=look();
+    if(k==="theme"){ if((S.settings.theme==="light")!==(v==="light")){ S.settings.theme=v; if(typeof applyTheme==="function")applyTheme(); } }
+    else if(k==="sv"){ S.settings.sound=v==="1"; S.settings.haptics=v==="1"; }
+    else if(k==="reset"){ S.settings.look={}; look(); }
+    else l[k]=v;
+    applyLook(); save(); sfx("click");
+    const mc=document.getElementById("mcard"); if(mc&&mc.querySelector(".arc-lk"))mc.innerHTML=lookHTML();
+    if(document.getElementById("sc-profile")&&document.getElementById("sc-profile").classList.contains("on"))renderProfile();
+  };
+
   function boot(){
     document.body.classList.add("arcade");
     if(!document.getElementById("sc-game")){
@@ -33446,6 +33574,8 @@ window.ARC_MFAUX={
           <button class="arc-mini" type="button" style="justify-content:center" onclick="arcIntroAll()">${ico("lecon",16)} Toute la leçon du module</button></div></section>`);
     }
     arcIcons();
+    try{ applyLook(); }catch(e){}
+    if(typeof confetti==="function"){ const __cf=confetti; window.confetti=function(){ if(document.body.classList.contains("arc-calme"))return; return __cf.apply(null,arguments); }; }
     try{ applyCats(); }catch(e){}
     if(typeof renderCourses==="function"){ const __rc=renderCourses; window.renderCourses=function(){
       applyCats(); if(ORG){ orgPaint(); return; }
@@ -33584,6 +33714,8 @@ window.ARC_MFAUX={
       const pb=document.querySelector("#profilebody .pbanner"); if(!pb||document.querySelector("#profilebody .arc-goalcard"))return;
       const c=COURSES.find(x=>x.id===S.active), p=coursePct(S.active);
       pb.insertAdjacentHTML("afterend",`<div class="arc-card arc-goalcard"><div style="flex:1"><b>Finis le cours ${esc(c?c.short:"")} pour décrocher sa couronne de maître</b><span>${p} % du cours accompli</span></div>${masc("content","","width:74px;height:74px")}</div>`);
+      const rg=[...document.querySelectorAll("#profilebody button")].find(b=>/toggleTheme\(\)/.test(b.getAttribute("onclick")||""));
+      if(rg&&!document.getElementById("arc-lookbtn"))rg.insertAdjacentHTML("beforebegin",`<button class="btn blue" id="arc-lookbtn" type="button" onclick="arcLookOpen()">${ico("star",16)} Apparence : ${esc(AMB[look().amb].n)}, texte ${esc(TAILLES[look().fs].n.toLowerCase())}</button><div style="height:8px"></div>`);
       arcAcc(document.getElementById("profilebody"),"profile");
     };
 

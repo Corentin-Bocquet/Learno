@@ -263,6 +263,30 @@ if(avance)ko(avance+" questions portent sur une leçon pas encore faite");
   if(!r.modal)ko("la fenetre du jeu verrouille ne s ouvre pas");
   if(!r.plural)ko("accord du pluriel faux sur une tuile verrouillee");
 }
+
+/* 02/12/2026 : jeu Calcul, panneau Apparence, barre laterale en verre liquide */
+{ const st=E(`(()=>{ const r={}; const c=S.active; S.active='MRC'; const sv=JSON.stringify(S.courses.MRC.lessons);
+    const u=courseUnits('MRC')[0]; for(let i=0;i<3;i++)S.courses.MRC.lessons[lkey(u.id,i)]=1;
+    r.ready=arcGameReady('calc'); arcGame('calc');
+    const g=document.getElementById('gamebody'); r.pad=g&&g.querySelectorAll('.arc-cpad button').length;
+    const tx=g.innerHTML; const ex=EXOS.filter(e=>e.t==='num').find(e=>tx.includes(e.q.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').slice(0,40)));
+    r.found=!!ex;
+    if(ex){ String(Math.round(ex.a*100)/100).replace('.',',').split('').forEach(k=>arcCalcKey(k==='-'?'neg':k)); arcCalcCheck(); r.ok=/Juste\./.test(g.innerHTML); }
+    arcQuit();
+    arcLookOpen(); r.panel=!!document.querySelector('#mcard .arc-amb'); arcLook('amb','nuit'); arcLook('fs','g'); arcLook('motion','reduit');
+    r.amb=getComputedStyle(document.body).getPropertyValue('--bg').trim(); r.calme=document.body.classList.contains('arc-calme');
+    r.saved=S.settings.look.amb==='nuit'&&S.settings.look.fs==='g'; arcLook('reset','1'); r.reset=S.settings.look.amb==='marine'&&!document.body.classList.contains('arc-calme'); closeModal();
+    renderNav(); r.side=document.querySelectorAll('#side .navitem .arc-glass').length;
+    S.courses.MRC.lessons=JSON.parse(sv); S.active=c; setTab('path'); return JSON.stringify(r); })()`);
+  const r=JSON.parse(st); console.log("calcul, apparence :",st);
+  if(!r.ready)ko("jeu Calcul : pas pret apres 3 lecons de MRC");
+  if(r.pad!==12)ko("jeu Calcul : pave incomplet ("+r.pad+")");
+  if(!r.found||!r.ok)ko("jeu Calcul : la bonne reponse n est pas acceptee");
+  if(!r.panel)ko("Apparence : le panneau ne s ouvre pas");
+  if(!r.calme)ko("Apparence : animations reduites sans effet");
+  if(!r.saved||!r.reset)ko("Apparence : reglages non enregistres ou non remis a zero");
+  if(r.side<5)ko("barre laterale : icones verre liquide absentes");
+}
 console.log("cours :",E("COURSES.length"),"| unités :",E("UNITS.length"),"| exercices :",E("EXOS.length"));
 
 console.log("\nERREURS:",errs.length,errs.slice(0,8));

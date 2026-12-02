@@ -724,3 +724,34 @@ body.arcade:has(#sc-onboard.on) #mtabs,body.arcade:has(#sc-onboard.on) #mtop{dis
 body.arcade #sc-onboard .scroll{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 /* sur l accueil, le message passe en haut pour ne pas couvrir « Je m engage » */
 body.arcade:has(#sc-onboard.on) .toast{top:calc(14px + env(safe-area-inset-top));bottom:auto}
+
+/* ---------- 02/12/2026 : jeu Calcul, barre laterale du PC ---------- */
+.arc-games>.arc-gtile:last-child{grid-column:1 / -1;min-height:0;flex-direction:row;align-items:center;gap:12px}
+.arc-games>.arc-gtile:last-child .arc-glass{margin-bottom:0}
+.arc-games>.arc-gtile:last-child span:last-child{margin-left:auto;text-align:right}
+.arc-cin{margin:14px 0;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:14px;text-align:center;
+  font-family:var(--arc-font);font-size:30px;font-weight:800;min-height:64px;font-variant-numeric:tabular-nums}
+.arc-cin .ph{color:var(--dim);font-size:18px;font-weight:700}
+.arc-cin.good{border-color:var(--green);color:var(--green-l,#8EE33A)}
+.arc-cin.bad{border-color:var(--red);color:#FF8A8A}
+.arc-cpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.arc-cpad button{height:54px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--txt);
+  font-family:var(--arc-font);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.arc-cpad button:active{transform:translateY(2px);border-bottom-width:2px}
+/* barre laterale : tuiles verre liquide, comme le telephone */
+body.arcade #side .navitem .ic{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none}
+body.arcade #side .navitem{gap:12px;align-items:center}
+/* colonne de droite : les compteurs sont deja dans la barre du haut */
+body.arcade #rail>.card:first-child{display:none!important}
+/* ---------- panneau Apparence ---------- */
+.arc-lk{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;text-align:left}
+.arc-lk>b{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim)}
+.arc-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--bg2);border:2px solid var(--line)}
+.arc-seg button{flex:1 1 0;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--dim);font-size:14px;font-weight:900}
+.arc-seg button.on{background:var(--card2);color:var(--txt);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.arc-amb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.arc-amb button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--dim);font-size:11.5px;font-weight:900}
+.arc-amb button i{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+.arc-amb button.on{border-color:var(--blue);color:var(--txt)}
+/* animations reduites, sur demande (en plus du reglage du systeme) */
+body.arc-calme *,body.arc-calme *::before,body.arc-calme *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
