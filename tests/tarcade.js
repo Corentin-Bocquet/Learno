@@ -269,7 +269,7 @@ if(avance)ko(avance+" questions portent sur une leçon pas encore faite");
     const u=courseUnits('MRC')[0]; for(let i=0;i<3;i++)S.courses.MRC.lessons[lkey(u.id,i)]=1;
     r.ready=arcGameReady('calc'); arcGame('calc');
     const g=document.getElementById('gamebody'); r.pad=g&&g.querySelectorAll('.arc-cpad button').length;
-    const tx=g.innerHTML; const ex=EXOS.filter(e=>e.t==='num').find(e=>tx.includes(e.q.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').slice(0,40)));
+    const ex=arcCalcCur();
     r.found=!!ex;
     if(ex){ String(Math.round(ex.a*100)/100).replace('.',',').split('').forEach(k=>arcCalcKey(k==='-'?'neg':k)); arcCalcCheck(); r.ok=/Juste\./.test(g.innerHTML); }
     arcQuit();
@@ -286,6 +286,21 @@ if(avance)ko(avance+" questions portent sur une leçon pas encore faite");
   if(!r.calme)ko("Apparence : animations reduites sans effet");
   if(!r.saved||!r.reset)ko("Apparence : reglages non enregistres ou non remis a zero");
   if(r.side<5)ko("barre laterale : icones verre liquide absentes");
+}
+
+/* 04/12/2026 : recherche reliee, cours a revoir, double toucher en fin de lecon */
+{ const st=E(`(()=>{ const r={};
+    palOpen(); const q=document.getElementById('pal-q'); q.value='calcul'; q.dispatchEvent(new Event('input'));
+    r.jeu=PAL_RES.some(x=>/Jouer : Calcul/.test(x.t)); q.value='apparence'; q.dispatchEvent(new Event('input')); r.app=PAL_RES.some(x=>/Apparence/.test(x.t));
+    const c=S.active; S.active='MRC'; q.value='spread'; q.dispatchEvent(new Event('input')); r.gl=PAL_RES.some(x=>x.k==='g'); r.sec=/Mots du métier/.test(document.getElementById('pal-list').innerHTML); palClose(); S.active=c;
+    moreTabs(); r.plus=!!document.querySelector('#mcard .arc-msearch'); closeModal();
+    let err=null; try{ L=null; window.nextQ(); }catch(e){ err=e.message; } r.nullsafe=!err;
+    return JSON.stringify(r); })()`);
+  const r=JSON.parse(st); console.log("recherche reliee :",st);
+  if(!r.jeu||!r.app)ko("recherche : jeux ou Apparence introuvables");
+  if(!r.gl||!r.sec)ko("recherche : mots du metier absents ou mal ranges");
+  if(!r.plus)ko("Plus : la recherche n est pas en tete");
+  if(!r.nullsafe)ko("nextQ plante quand la lecon est deja close");
 }
 console.log("cours :",E("COURSES.length"),"| unités :",E("UNITS.length"),"| exercices :",E("EXOS.length"));
 

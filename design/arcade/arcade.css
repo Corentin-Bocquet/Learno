@@ -755,3 +755,21 @@ body.arcade #rail>.card:first-child{display:none!important}
 .arc-amb button.on{border-color:var(--blue);color:var(--txt)}
 /* animations reduites, sur demande (en plus du reglage du systeme) */
 body.arc-calme *,body.arc-calme *::before,body.arc-calme *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+
+/* ---------- 04/12/2026 : theme clair ---------- */
+body.arcade .arc-gtile.arc-glock b{color:var(--txt)}
+body.arcade.theme-light .arc-pdur button.on{color:#6B4A00;background:#FFF1C2}
+body.arcade.theme-light .arc-gtile.arc-glock{background:#fff}
+/* fin de lecon : jeu tout juste debloque, erreurs a reparer */
+.arc-unlock{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 2px;padding:10px 14px;border-radius:18px;border:2px solid var(--gold);
+  background:rgba(255,200,0,.10);color:var(--txt);text-align:left;animation:arcUnl .5s cubic-bezier(.2,1.4,.4,1) both}
+.arc-unlock small{display:block;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold);font-weight:900}
+.arc-unlock b{font-family:var(--arc-font);font-size:19px}
+.arc-unlock em{margin-left:auto;font-style:normal;font-weight:900;color:var(--gold)}
+@keyframes arcUnl{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.arc-fixerr{margin-top:10px;justify-content:center;width:100%}
+/* Plus : la recherche globale en tete */
+.arc-msearch{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);color:var(--dim);font-size:15px;font-weight:800;text-align:left}
+.pal-it .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arc-crow .p{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.arc-due{display:inline-block;padding:2px 7px;border-radius:99px;background:rgba(28,176,246,.16);color:var(--blue);font-size:11px;font-weight:900}
