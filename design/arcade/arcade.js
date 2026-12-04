@@ -133,13 +133,16 @@
   window.arcCourses=function(){
     try{ applyCats(); }catch(e){}
     let h=`<h2 class="arc-h" style="text-align:left;margin-top:0">Mes cours</h2>`;
+    /* notions a revoir par cours : la repetition espacee se voit des le choix du cours */
+    const due={}; try{ const byI=window.__arcByI||(window.__arcByI=Object.fromEntries(EXOS.map(e=>[e.i,e])));
+      Object.keys(S.items||{}).forEach(i=>{ const e=byI[i], it=S.items[i]; if(!e||!it||!(it.n>0))return; const u=unitOf(e.u); if(u&&recall(i)<.75)due[u.c]=(due[u.c]||0)+1; }); }catch(e){}
     catList().forEach(k=>{
       const l=catCourses(k.id).filter(c=>!S.hidden.includes(c.id)); if(!l.length)return;
       h+=`<div class="arc-cat">${esc(k.nm)}</div>`;
       l.forEach(c=>{ const p=coursePct(c.id);
         h+=`<button class="arc-crow ${c.id===S.active?"on":""}" type="button" onclick="closeModal();setCourse('${c.id}')">
           ${badgeSVG(c.id,40)}<span class="i"><b>${esc(c.name)}</b><span class="bar"><i style="width:${p}%;background:var(${c.col})"></i></span></span>
-          <span class="p">${p} %</span></button>`; });
+          <span class="p">${p} %${due[c.id]?`<small class="arc-due">${due[c.id]} à revoir</small>`:""}</span></button>`; });
     });
     h+=`<div style="height:6px"></div><button class="btn ghost" onclick="closeModal();setTab('courses')">${ico("gear",16)} Gérer mes cours</button>`;
     openModal(h);
@@ -271,13 +274,14 @@
     if(memo)v.insertAdjacentHTML("afterend",`<div class="arc-memo">${ico("brain",20,"var(--gold)")}<span><b>Mémo :</b> ${esc(memo)}</span></div>`);
     const n=document.getElementById("numin"); if(n&&ex.t==="num")n.classList.add(ok?"arc-good":"arc-bad");
   }
+  const BKSP='<svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 2h15a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 23 18H8L1.5 10z"/><path d="m12 6.5 7 7m0-7-7 7"/></svg>';
   function arcPad(){
     const i=document.getElementById("numin"); if(!i||document.getElementById("arc-pad"))return;
     const tactile=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
     if(tactile)i.setAttribute("inputmode","none");
     const k=["7","8","9","4","5","6","1","2","3",",","0","del"];
     i.parentElement.insertAdjacentHTML("beforeend",`<div class="arc-pad" id="arc-pad">${k.map(x=>
-      `<button type="button" class="${x==="del"?"fn":""}" onclick="arcKey('${x}')" aria-label="${x==="del"?"Effacer":x}">${x==="del"?ico("cross",20):x}</button>`).join("")}</div>`);
+      `<button type="button" class="${x==="del"?"fn":""}" onclick="arcKey('${x}')" aria-label="${x==="del"?"Effacer":x}">${x==="del"?BKSP:x}</button>`).join("")}</div>`);
   }
   window.arcKey=function(x){
     if(A&&A.done)return; const i=document.getElementById("numin"); if(!i)return;
@@ -299,12 +303,14 @@
       <div class="sub">${snap.wrong===0?"Zéro faute. Du travail propre.":prec>=80?"Solide. Encore une et c'est acquis.":"Chaque erreur revient bientôt en rappel. C'est comme ça qu'on retient."}</div>
       ${streakUp?`<div class="arc-streakup">${ico("flame",24)} ${S.streak} jour${S.streak>1?"s":""} de série</div>`:""}
       ${snap.max>=5?`<div class="arc-combobig">${aimg("ouvert",70)}<div><div class="x">x${snap.max}</div><div style="font-size:14px;color:var(--dim)">Meilleur combo de la leçon</div></div></div>`:""}
-      <div class="arc-stats">${box("var(--gold)","XP gagnés","bolt","+"+dxp)}${box("var(--green)","Précision","target",prec+" %")}${box("var(--blue)","Temps","clock",Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"))}</div></div>`;
+      <div class="arc-stats">${box("var(--gold)","XP gagnés","bolt","+"+dxp)}${box("var(--green)","Précision","target",prec+" %")}${box("var(--blue)","Temps","clock",Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"))}</div>
+      ${(snap.neuf||[]).length?`<button type="button" class="arc-unlock" onclick="closeModal();arcGame('${snap.neuf[0]}')">${tileG(GICO[snap.neuf[0]]||"plus",48,GCOL[snap.neuf[0]])}<span><small>Nouveau jeu débloqué</small><b>${esc(GNOM[snap.neuf[0]])}</b></span><em>Jouer</em></button>`:""}</div>`;
     if(hero){
       /* une lecon reussie merite une mascotte heureuse : on choisit parmi ses poses existantes */
       const pose=snap.wrong===0?"fier":prec>=60?"content":"";
       if(pose&&typeof poseKey==="function"){ const k=poseKey(pose); if(IMG[k])hero.setAttribute("src",IMG[k]); }
       wrap.querySelector(".hs").appendChild(hero); }
+    btns.forEach(b=>{ b.childNodes.forEach(n=>{ if(n.nodeType===3&&/\(s\)/.test(n.data))n.data=n.data.replace(/mes 1 erreur\(s\)/i,"mon erreur").replace(/(\d+) erreur\(s\)/,"$1 erreurs").replace(/\(s\)/g,""); }); });
     btns.forEach((b,i)=>{ if(i)wrap.appendChild(Object.assign(document.createElement("div"),{style:"height:8px"})); wrap.appendChild(b); });
     ach.forEach(p=>wrap.appendChild(p));
     card.innerHTML=""; card.appendChild(wrap);
@@ -356,6 +362,7 @@
       <div class="st">${o.stats.map(s=>`<div><b style="color:${s[2]||"var(--txt)"}">${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
       <div style="width:100%;display:flex;flex-direction:column;gap:12px;margin-top:14px">
         <button class="btn gold" onclick="arcGame('${G.k}')">Rejouer</button>
+        ${nextLessonExists()?`<button class="btn" onclick="arcQuit();arcResume()">Prochaine leçon</button>`:""}
         <button class="btn ghost" onclick="arcQuit()">Retour</button></div></div>`;
     G.over=true;
   }
@@ -493,12 +500,13 @@
       <div class="arc-cin ${done?(G.res?"good":"bad"):""}">${esc(G.val)||`<span class="ph">Ta réponse</span>`}</div>
       ${done?`<div class="arc-foot"><div class="arc-flash" style="text-align:left;margin-top:0">${G.res?"Juste.":"Réponse attendue : <b>"+fmtN(ex.a)+"</b>."} ${esc(court(ex.w,220))}</div>
         <button class="btn" onclick="arcCalcNext()">Continuer</button></div>`
-      :`<div class="arc-cpad">${keys.map(k=>`<button type="button" onclick="arcCalcKey('${k}')" aria-label="${k==="del"?"Effacer":k}">${k==="del"?'<svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 2h15a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 23 18H8L1.5 10z"/><path d="m12 6.5 7 7m0-7-7 7"/></svg>':k}</button>`).join("")}</div>
+      :`<div class="arc-cpad">${keys.map(k=>`<button type="button" onclick="arcCalcKey('${k}')" aria-label="${k==="del"?"Effacer":k}">${k==="del"?BKSP:k}</button>`).join("")}</div>
         <div style="display:flex;gap:10px;margin-top:12px"><button class="btn ghost" style="flex:1" onclick="arcCalcKey('neg')">+/-</button>
         <button class="btn ghost" style="flex:1" onclick="arcCalcSkip()">Passer</button>
         <button class="btn" style="flex:1.4" ${G.val?"":"disabled"} onclick="arcCalcCheck()">Vérifier</button></div>`}
       </div></div>`;
   }
+  window.arcCalcCur=()=>G&&G.k==="calc"?G.q[G.i]:null;
   window.arcCalcKey=function(k){ if(!G||G.k!=="calc"||G.res!=null)return; let v=G.val;
     if(k==="del")v=v.slice(0,-1); else if(k==="neg")v=v.startsWith("-")?v.slice(1):"-"+v; else if(k===","){ if(!v.includes(","))v=(v===""||v==="-"?v+"0":v)+","; } else if(v.replace(/[-,]/g,"").length<12)v+=k;
     G.val=v; sfx("click"); calcPaint(); };
@@ -598,6 +606,9 @@
   const qte=(n,q)=>n+" "+q[n>1?1:0];
   const gameReady=k=>{ const n=gameNeed(k); return n.have>=n.need; };
   window.arcGameReady=gameReady;
+  const GICO={eclair:"eclair",vf:"vf",frise:"frise",boss:"boss",duel:"duel",calc:"calcul"};
+  const GCOL={eclair:"#9B51E0",vf:"#D9731A",frise:"#3F6FD8",boss:"#C7478F",duel:"#1E9E6A",calc:"#0E9AA7"};
+  const GJEUX=["eclair","vf","frise","boss","duel","calc"];
   const GNOM={calc:"Calcul",eclair:"Éclair 60 s",vf:"Vrai ou faux",frise:"Frise",boss:"Boss du module",duel:"Duel de ligue"};
   window.arcGameLocked=function(k){
     const n=gameNeed(k), nx=nextLessonExists();
@@ -760,6 +771,7 @@
   function arcMoreTabs(){
     const {reste}=navSplit();
     openModal(`<h2 class="arc-h" style="margin:0;text-align:left">Plus</h2>
+      <button type="button" class="arc-msearch" onclick="closeModal();palOpen()">${ico("search",18,"var(--dim)")}<span>Chercher une notion, un jeu, un mot...</span></button>
       <div class="arc-more">${reste.map(t=>`<button type="button" class="${t.id===TAB?"on":""}" onclick="closeModal();setTab('${t.id}')">
         ${tileG(NAVG[t.id]||"plus",48,NAVC[t.id])}${esc(t.nm)}</button>`).join("")}</div>
       <button class="btn ghost" onclick="closeModal()">Fermer</button>`);
@@ -1085,6 +1097,27 @@
     if(document.getElementById("sc-profile")&&document.getElementById("sc-profile").classList.contains("on"))renderProfile();
   };
 
+
+  /* ---------------- 7 octies. RECHERCHE RELIEE (04/12/2026) ----------------
+     Cmd+K trouve aussi les jeux, les reglages (Apparence, cours express) et
+     les mots du metier du glossaire, ouverts en fiche « En clair ».        */
+  function palExtra(q){
+    const n=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const qq=n(q), out=[];
+    const acts=[["Apparence : thème, fond, taille du texte","apparence theme fond texte couleur sombre clair animations",()=>{ setTab("profile"); setTimeout(arcLookOpen,80); }],
+      ["Changer de cours","cours changer matiere",()=>arcCourses()],
+      ["Réparer mes erreurs","erreurs reparer fautes",()=>startPractice("mistakes")],
+      ["Examen pratique","examen pratique cas",()=>setTab("exam")]]
+      .concat(GJEUX.map(k=>["Jouer : "+GNOM[k],"jeu jouer "+n(GNOM[k]),()=>arcGameReady(k)?arcGame(k):arcGameLocked(k)]));
+    acts.forEach(([t,kw,go])=>{ if(!qq||n(t).includes(qq)||kw.split(" ").some(w=>w.startsWith(qq)))out.push({k:"act",t,s:"Action",go}); });
+    if(qq.length>=3&&Array.isArray(window.ARC_GLOSS)){
+      window.ARC_GLOSS.forEach(g=>{ if(out.length>14)return; if(g.c&&g.c.split(" ").indexOf(S.active)<0)return;
+        if([g.t].concat(g.f||[]).some(f=>n(f).includes(qq)))out.push({k:"g",t:g.t,s:"En clair",go:()=>openModal(`<div class="arc-gp-card" style="position:static;box-shadow:none;margin:0;transform:none;max-width:none;border:0;padding:0;background:none"><div class="k">${ico("lecon",14)} En clair</div>
+          <div class="t">${esc(g.t)}</div><p>${esc(g.d)}</p>${g.x?`<div class="x"><b>Exemple</b>${esc(g.x)}</div>`:""}</div><div style="height:12px"></div><button class="btn" onclick="closeModal()">Compris</button>`)}); });
+    }
+    return out;
+  }
+
   function boot(){
     document.body.classList.add("arcade");
     if(!document.getElementById("sc-game")){
@@ -1102,6 +1135,8 @@
     }
     arcIcons();
     try{ applyLook(); }catch(e){}
+    if(typeof palRun==="function"){ const __pr=palRun; window.palRun=function(q){ __pr.apply(null,arguments);
+      try{ const x=palExtra(q||""); if(x.length){ const ac=x.filter(r=>r.k==="act"), gl=x.filter(r=>r.k==="g"); const rest=PAL_RES.filter(r=>!(r.k==="act"&&ac.some(y=>y.t===r.t))); PAL_RES=ac.concat(rest.filter(r=>r.k==="act"),gl,rest.filter(r=>r.k!=="act")); PAL_SEL=0; palPaint(); } }catch(e){} }; }
     if(typeof confetti==="function"){ const __cf=confetti; window.confetti=function(){ if(document.body.classList.contains("arc-calme"))return; return __cf.apply(null,arguments); }; }
     try{ applyCats(); }catch(e){}
     if(typeof renderCourses==="function"){ const __rc=renderCourses; window.renderCourses=function(){
@@ -1172,13 +1207,15 @@
     const __rq=renderQ;
     window.renderQ=function(ex){ __rq.apply(null,arguments); if(ex&&ex.t==="num")arcPad(); };
     const __nq=nextQ;
-    window.nextQ=function(){ if(L&&!L.t0)L.t0=Date.now(); return __nq.apply(null,arguments); };
+    window.nextQ=function(){ if(!L)return; if(!L.t0)L.t0=Date.now(); return __nq.apply(null,arguments); };
     const __dc=doCheck;
     window.doCheck=function(){ __dc.apply(null,arguments); try{ arcVerdict(); }catch(e){} };
     const __fin=finish;
     window.finish=function(){
-      const snap=L?{t0:L.t0,ok:L.ok,wrong:L.wrong,max:L.maxCombo}:null, xp0=S.xp, st0=S.streak;
+      const snap=L?{t0:L.t0,ok:L.ok,wrong:L.wrong,max:L.maxCombo,mode:L.mode}:null, xp0=S.xp, st0=S.streak;
+      let avant=[]; try{ avant=GJEUX.filter(gameReady); }catch(e){}
       __fin.apply(null,arguments);
+      if(snap)try{ snap.neuf=GJEUX.filter(k=>gameReady(k)&&!avant.includes(k)); }catch(e){ snap.neuf=[]; }
       if(snap)try{ arcDone(snap,S.xp-xp0,S.streak!==st0); }catch(e){}
       if(QFX.length)setTimeout(playQ,1400);
     };

@@ -128,6 +128,10 @@ On retient ce qu'on a vécu. Chaque guide doit contenir :
   par `gameNeed` et `GNOM`.
 - Apparence (Profil, Réglages, `S.settings.look`) : ambiance du fond (`AMB`), taille du texte, animations réduites
   (`body.arc-calme`), thème, sons. Les couleurs de sens (vert juste, rouge faux) ne changent jamais.
+- Liens entre fonctions (04/12/2026) : fin de leçon, encart « Nouveau jeu débloqué » (comparaison `gameReady` avant et
+  après `finish`) ; fin de jeu, bouton « Prochaine leçon » ; recherche globale (Cmd+K, et en tête de Plus) qui trouve
+  aussi les jeux, Apparence et les mots du glossaire (section « Mots du métier ») ; sélecteur de cours avec le nombre de
+  notions à revoir par cours. Les pavés numériques ont une vraie touche retour arrière (`BKSP`), jamais une croix.
 - Barre latérale du PC : mêmes tuiles verre liquide que le téléphone. Les compteurs ne sont que dans la barre du haut.
 - Le masque de lancement (`DESIGN:ARCADE:TETE`, injecté dans `<head>` par `tools/design.py`) cache
   l'ancien design tant que la couche Arcade n'est pas installée.
