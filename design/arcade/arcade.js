@@ -1085,6 +1085,7 @@
         `<button type="button" class="${k===l.amb?"on":""}" aria-pressed="${k===l.amb}" onclick="arcLook('amb','${k}')"><i style="background:linear-gradient(135deg,${a.bg} 0 50%,${a.card} 50%)"></i>${a.n}</button>`).join("")}</div></div>
       <div class="arc-lk"><b>Taille du texte</b>${seg("fs",Object.entries(TAILLES).map(([k,t])=>[k,t.n]),l.fs)}</div>
       <div class="arc-lk"><b>Animations</b>${seg("motion",[["normal","Normales"],["reduit","Réduites"]],l.motion)}</div>
+      <div class="arc-lk"><b>Explication après une bonne réponse</b>${seg("expl",[["bouton","Au bouton"],["toujours","Toujours visible"]],l.expl==="toujours"?"toujours":"bouton")}</div>
       <div class="arc-lk"><b>Sons et vibrations</b>${seg("sv",[["1","Activés"],["0","Coupés"]],S.settings.sound||S.settings.haptics?"1":"0")}</div>
       <button class="btn ghost" style="margin-top:6px" onclick="arcLook('reset','1')">Revenir aux réglages d'origine</button>
       <div style="height:8px"></div><button class="btn" onclick="closeModal()">Terminé</button>`;

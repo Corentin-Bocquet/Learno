@@ -100,7 +100,7 @@ page, tailles, couleurs, animations et enchaînement des écrans, en clair et en
 Arcade plus bas (cinq onglets, icônes en verre liquide dans la barre, vue en cartes, masque de lancement), cette section gagne.
 - **Sources** : `design/duo/` : `art.js` (dessins vectoriels, `DUO.art`), `duo.js` (thème, décor, barres, chemin, panneaux, série),
   `ecrans.js` (Parties, Quêtes, Ligue, Fil, Boutique, Succès, Profil, Réglages, avatar), `lecon.js` (leçon, éclairs, coffres, potion,
-  écrans de fin), `duo.css` et `lecon.css`. Injectées par `python3 tools/design.py` après la couche Arcade, qui reste le moteur des jeux.
+  écrans de fin), `interieur.js` (intérieur des leçons, voir plus bas), `duo.css`, `lecon.css` et `interieur.css`. Injectées par `python3 tools/design.py` après la couche Arcade, qui reste le moteur des jeux.
 - **Dessins originaux** : le dépôt et le site sont publics. On reproduit l'interface, jamais les illustrations, les personnages, le logo,
   le nom ou la police de Duolingo, ni les tenues Pokémon. Aucune image extraite des vidéos, aucun nom d'ami.
   La police est Signika. Les mascottes restent le Koala et le Diable.
@@ -109,6 +109,14 @@ Arcade plus bas (cinq onglets, icônes en verre liquide dans la barre, vue en ca
   (neige en décembre). Le test de niveau (`.d-calib`) est en haut du chemin des cours qui en ont un.
 - **Leçon** : personnage et bulle, fiche de réponse qui glisse, éclair « COMBO x5 » tous les cinq et « PARFAIT » en fin de sans-faute.
   Fin : Leçon parfaite, score, quêtes, série, coffre, potion, puis « Et maintenant ? ». Entrée et Espace font avancer ces écrans.
+- **Intérieur des leçons** (demande du 22/12/2026) : `interieur.js` enveloppe `renderQ`, `doCheck`, `drawOrder`, `drawTiles`, `tileAdd`,
+  `tileDel` et `quitLesson` sans toucher aux exercices ni aux règles. Titre court par format (`TITRE`), étiquettes « Nouvelle notion » et
+  « Erreur précédente », pavé de calcul ancré en bas avec ampoule d'indice, règle graduée pour les curseurs, mots qui volent vers les lignes.
+- **Remettre dans l'ordre** : glisser-déposer au doigt, à la souris ou aux flèches du clavier, jamais de boutons monter et descendre
+  (ils restent cachés dans la page car la télécommande s'en sert). Les mots d'une phrase se glissent aussi pour changer de place.
+- **Explication** : bonne réponse, fiche courte et bouton « Explique ma réponse » (page `#l-page`). Mauvaise réponse, explication toujours
+  visible. Réglage « Explication après une bonne réponse » dans Apparence (`S.settings.look.expl`, valeurs `bouton` ou `toujours`).
+- **Télécommande** (`body.tele-on`) : l'intérieur garde les lettres A B C D, l'explication visible et le curseur classique.
 - **Animations réduites** (`body.arc-calme`) : tout reste utilisable, sans éclair ni film.
 - **Test** : `tests/tduo.js`.
 

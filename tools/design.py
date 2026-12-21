@@ -15,8 +15,8 @@ lire = lambda f: io.open(os.path.join(R, 'design/arcade', f), encoding='utf-8').
 js = '\n'.join(lire(f) for f in ('glossaire.js', 'multi_faux.js', 'arcade.js', 'extras.js', 'exprat.js', 'mindmap.js', 'telecommande.js', 'telequiz.js', 'telearena.js'))
 # couche Duo (21/12/2026) : posee en dernier, elle enveloppe tout le reste
 duo = lambda f: io.open(os.path.join(R, 'design/duo', f), encoding='utf-8').read().strip()
-css += '\n' + '\n'.join(duo(f) for f in ('duo.css', 'lecon.css'))
-js += '\n' + '\n'.join(duo(f) for f in ('art.js', 'duo.js', 'ecrans.js', 'lecon.js'))
+css += '\n' + '\n'.join(duo(f) for f in ('duo.css', 'lecon.css', 'interieur.css'))
+js += '\n' + '\n'.join(duo(f) for f in ('art.js', 'duo.js', 'ecrans.js', 'lecon.js', 'interieur.js'))
 for nom, txt in (('css', css), ('js', js)):
     assert '\u2014' not in txt, 'tiret cadratin interdit dans ' + nom
     assert not re.search('[\U0001F300-\U0001FAFF☀-➿]', txt), 'emoji litteral interdit dans ' + nom
