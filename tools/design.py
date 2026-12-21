@@ -13,6 +13,10 @@ css = '\n'.join(io.open(os.path.join(R, 'design/arcade', f), encoding='utf-8').r
 # glossaire (donnees) puis la couche Arcade, puis la couche confort qui l enveloppe
 lire = lambda f: io.open(os.path.join(R, 'design/arcade', f), encoding='utf-8').read().strip()
 js = '\n'.join(lire(f) for f in ('glossaire.js', 'multi_faux.js', 'arcade.js', 'extras.js', 'exprat.js', 'mindmap.js', 'telecommande.js', 'telequiz.js', 'telearena.js'))
+# couche Duo (21/12/2026) : posee en dernier, elle enveloppe tout le reste
+duo = lambda f: io.open(os.path.join(R, 'design/duo', f), encoding='utf-8').read().strip()
+css += '\n' + '\n'.join(duo(f) for f in ('duo.css', 'lecon.css'))
+js += '\n' + '\n'.join(duo(f) for f in ('art.js', 'duo.js', 'ecrans.js', 'lecon.js'))
 for nom, txt in (('css', css), ('js', js)):
     assert '\u2014' not in txt, 'tiret cadratin interdit dans ' + nom
     assert not re.search('[\U0001F300-\U0001FAFF☀-➿]', txt), 'emoji litteral interdit dans ' + nom
@@ -22,27 +26,21 @@ s = s.rstrip('\n') + '\n'
 # tete de page : tout le contenu reste masque tant que la couche Arcade n a pas
 # fini de s installer, sinon l ancien design s affiche quelques secondes au
 # lancement (fichier de 5 Mo sur un reseau mobile). Si l attente depasse
-# 0,3 s, un chargement anime aux couleurs d Arcade apparait, sinon rien.
+# 0,3 s, l ecran vert de lancement cligne des yeux.
 # Filets de securite : 4 s apres l evenement load, puis 30 s quoi qu il arrive.
 s = re.sub(r'<!-- DESIGN:ARCADE:TETE:DEBUT -->.*?<!-- DESIGN:ARCADE:TETE:FIN -->\n?', '', s, flags=re.S)
 tete = ('<!-- DESIGN:ARCADE:TETE:DEBUT -->\n'
-        '<style>html.arc-wait body{background:#141432}html.arc-wait body>*{visibility:hidden!important}'
-        'html.arc-wait body::before{content:"Learno";position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;'
-        'padding-top:150px;font:800 30px/1 "Baloo 2","Nunito",system-ui,sans-serif;letter-spacing:.5px;color:#F4F4FF;'
-        'background:radial-gradient(60% 45% at 50% 42%,#2B2B6A 0,#141432 70%);animation:arcLIn .45s .3s both}'
-        'html.arc-wait body::after{content:"";position:fixed;left:50%;top:50%;width:84px;height:84px;margin:-74px 0 0 -42px;z-index:2147483647;'
-        'border-radius:28px;border:5px solid transparent;'
-        'background:linear-gradient(#22224A,#22224A) padding-box,conic-gradient(from 0deg,#58CC02,#1CB0F6,#CE82FF,#FFC800,#58CC02) border-box;'
-        'box-shadow:0 0 34px rgba(206,130,255,.45),inset 0 2px 0 rgba(255,255,255,.18);'
-        'animation:arcLIn .45s .3s both,arcLSpin 1.6s cubic-bezier(.6,.1,.4,.9) .3s infinite}'
-        '@keyframes arcLIn{from{opacity:0}to{opacity:1}}'
-        '@keyframes arcLSpin{0%{transform:rotate(0) scale(1);border-radius:28px}50%{transform:rotate(180deg) scale(.86);border-radius:42px}'
-        '100%{transform:rotate(360deg) scale(1);border-radius:28px}}'
-        '@media (prefers-reduced-motion:reduce){html.arc-wait body::after{animation:arcLIn .45s .3s both}}</style>\n'
+        '<style>html.arc-wait body{background:#00C590}html.arc-wait body>*{visibility:hidden!important}'
+        'html.arc-wait body::before{content:"learno";position:fixed;inset:0;z-index:2147483646;display:flex;align-items:flex-end;justify-content:center;'
+        'padding-bottom:calc(env(safe-area-inset-bottom) + 46px);font:700 38px/1 "Signika","Nunito",system-ui,sans-serif;letter-spacing:-.5px;color:#fff;background:#00C590}'
+        'html.arc-wait body::after{content:"";position:fixed;left:50%;top:44%;width:300px;height:170px;margin:-85px 0 0 -150px;z-index:2147483647;'
+        'background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 170\'%3E%3Cg fill=\'%23fff\'%3E%3Cellipse cx=\'84\' cy=\'70\' rx=\'66\' ry=\'64\'/%3E%3Cellipse cx=\'216\' cy=\'70\' rx=\'66\' ry=\'64\'/%3E%3C/g%3E%3Cg fill=\'%233C3C3C\'%3E%3Cellipse cx=\'98\' cy=\'78\' rx=\'35\' ry=\'39\'/%3E%3Cellipse cx=\'202\' cy=\'78\' rx=\'35\' ry=\'39\'/%3E%3Cpath d=\'M150 88c24 0 34 16 34 38s-14 42-34 42-34-20-34-42 10-38 34-38z\'/%3E%3C/g%3E%3Cg fill=\'%23fff\'%3E%3Ccircle cx=\'84\' cy=\'62\' r=\'13\'/%3E%3Ccircle cx=\'188\' cy=\'62\' r=\'13\'/%3E%3Cellipse cx=\'139\' cy=\'108\' rx=\'9\' ry=\'6\' opacity=\'.35\'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:arcLY 2.6s .5s infinite}'
+        '@keyframes arcLY{0%,40%,50%,100%{transform:none}45%{transform:scaleY(.12)}}'
+        '@media (prefers-reduced-motion:reduce){html.arc-wait body::after{animation:none}}</style>\n'
         '<script>(function(){var d=document.documentElement;d.classList.add("arc-wait");'
         'var off=function(){d.classList.remove("arc-wait")};'
         'window.addEventListener("load",function(){setTimeout(off,4000)});setTimeout(off,30000);'
-        'var m=document.getElementById("meta-theme");if(m)m.setAttribute("content","#141432");})();</script>\n'
+        'var m=document.getElementById("meta-theme");if(m)m.setAttribute("content","#00C590");})();</script>\n'
         '<!-- DESIGN:ARCADE:TETE:FIN -->\n')
 # pas de zoom au double toucher ni a la saisie d un nombre (iPhone)
 s = re.sub(r'<meta name="viewport" content="[^"]*">',
@@ -53,6 +51,9 @@ bloc ='<!-- DESIGN:ARCADE:DEBUT -->\n<style>\n' + css + '\n</style>\n<script>\n'
 s += bloc
 # police des titres
 ancien = 'family=Nunito:wght@600;700;800;900&display=swap'
+if 'family=Signika' not in s and ancien in s:
+    s = s.replace(ancien, 'family=Nunito:wght@600;700;800;900&family=Signika:wght@400;500;600;700&display=swap', 1)
+    ancien = 'family=Nunito:wght@600;700;800;900&family=Signika'
 if 'family=Baloo+2' not in s and ancien in s:
     s = s.replace(ancien, 'family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap', 1)
 io.open(P, 'w', encoding='utf-8').write(s)

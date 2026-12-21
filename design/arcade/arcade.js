@@ -354,6 +354,7 @@
   };
   function paint(){ if(!G)return; ({eclair:eclairPaint,vf:vfPaint,frise:frisePaint,boss:bossPaint,duel:duelPaint,calc:calcPaint})[G.k](); }
   function endScreen(o){
+    if(window.duoGame)try{ window.duoGame(G.k,o); }catch(e){}
     stop(); const b=body(); if(!b)return;
     const A0=ARC(); if(o.rec!=null){ const r=A0.rec[G.k]||0; o.newRec=o.rec>r; if(o.newRec)A0.rec[G.k]=o.rec; save(); }
     sfx(o.win===false?"wrong":"complete"); if(o.win!==false)confetti(80);
@@ -605,7 +606,7 @@
   }
   const qte=(n,q)=>n+" "+q[n>1?1:0];
   const gameReady=k=>{ const n=gameNeed(k); return n.have>=n.need; };
-  window.arcGameReady=gameReady;
+  window.arcGameReady=gameReady; window.arcGameNeed=gameNeed;
   const GICO={eclair:"eclair",vf:"vf",frise:"frise",boss:"boss",duel:"duel",calc:"calcul"};
   const GCOL={eclair:"#9B51E0",vf:"#D9731A",frise:"#3F6FD8",boss:"#C7478F",duel:"#1E9E6A",calc:"#0E9AA7"};
   const GJEUX=["eclair","vf","frise","boss","duel","calc"];
@@ -659,6 +660,7 @@
       const sc=n/Math.sqrt(M.size+1)-Math.abs(i-base)*.08; if(sc>bs){ bs=sc; best=s; } });
     return best;
   }
+  window.arcSec=function(uid,li){ const x=lessonSec(unitOf(uid),li); return x&&x.t||""; };
   let INTRO=null;
   window.arcStart=function(uid,li){
     const u=unitOf(uid), c=u&&S.courses[u.c];
@@ -747,7 +749,7 @@
      Jouer, Réviser, Ligue, Boutique et Plus. Défis, Profil et les autres
      onglets passent dans Plus. La série (flamme) ouvre toujours les Défis,
      l avatar ouvre toujours le Profil.                                     */
-  const PRIO=["path","review","league","shop"];
+  const PRIO=["path","review","quests","league"];
   let TAB="path";
   function navSplit(){
     const vis=visibleTabs(), main=[];
@@ -756,6 +758,7 @@
     return {main,reste:vis.filter(t=>!main.includes(t))};
   }
   function arcNav(){
+    if(window.DUO&&DUO.barre){ DUO.barre(); return; }
     const mt=document.getElementById("mtabs"); if(!mt||typeof visibleTabs!=="function")return;
     const {main,reste}=navSplit();
     /* icones seules : un libelle debordait de sa bulle. Le nom reste lu par
@@ -899,7 +902,7 @@
     diver:`<path d="M8 26h48v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" ${W6}/><path d="M8 18l44-9 2 9-44 9z" ${W6} opacity=".8"/><path d="m16 16.5 5 7M27 14.2l5 7M38 12l5 7" ${DS6} stroke-width="3"/><path d="M8 34h48" ${DS6} stroke-width="2.4"/>`,
     style:CB.STYLE, livres:`<path d="M32 10a14 14 0 0 1 8 25.5V42H24v-6.5A14 14 0 0 1 32 10z" ${W6}/><rect x="25" y="45" width="14" height="5" rx="2.5" ${W6} opacity=".8"/><path d="M28 54h8" ${WS6} stroke-width="3.4"/><path d="M28 30l4-5 4 5" ${DS6} stroke-width="2.6"/>`,
     perso:CB.SPINO, autre:`<path d="M8 20a4 4 0 0 1 4-4h14l5 5h21a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" ${W6}/><path d="M8 28h48" ${DS6} stroke-width="2.4"/>`});
-  CATG.sport=CB.MMA; 
+  CATG.sport=CB.MMA; window.arcCB=CB; window.arcCATG=CATG; 
   function catIcon(k,size){ const s=size||44, art=CATG[k.id]||CATG.autre;
     return `<svg class="arc-cb" viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true" style="display:block;flex:none">
       <rect x="2" y="2" width="60" height="60" rx="19" style="fill:var(${k.col||"--blue"})"/><rect x="2" y="2" width="60" height="60" rx="19" fill="url(#arcTile)"/>
