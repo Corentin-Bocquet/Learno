@@ -93,6 +93,33 @@ On retient ce qu'on a vécu. Chaque guide doit contenir :
   les rappels viennent des leçons précédentes du module ou des modules précédents, jamais de plus loin.
   Les jeux (Éclair, Vrai ou faux, Frise, Boss, Duel) ne piochent que dans ce qui a déjà été étudié.
 
+## Design Duo (demande du 21/12/2026, prioritaire sur le design Arcade)
+
+L'interface reprend celle de l'application Duolingo sur iPhone, d'après les enregistrements d'écran de Corentin : mise en
+page, tailles, couleurs, animations et enchaînement des écrans, en clair et en sombre. En cas de contradiction avec la section
+Arcade plus bas (cinq onglets, icônes en verre liquide dans la barre, vue en cartes, masque de lancement), cette section gagne.
+- **Sources** : `design/duo/` : `art.js` (dessins vectoriels, `DUO.art`), `duo.js` (thème, décor, barres, chemin, panneaux, série),
+  `ecrans.js` (Parties, Quêtes, Ligue, Fil, Boutique, Succès, Profil, Réglages, avatar), `lecon.js` (leçon, éclairs, coffres, potion,
+  écrans de fin), `interieur.js` (intérieur des leçons, voir plus bas), `duo.css`, `lecon.css` et `interieur.css`. Injectées par `python3 tools/design.py` après la couche Arcade, qui reste le moteur des jeux.
+- **Dessins originaux** : le dépôt et le site sont publics. On reproduit l'interface, jamais les illustrations, les personnages, le logo,
+  le nom ou la police de Duolingo, ni les tenues Pokémon. Aucune image extraite des vidéos, aucun nom d'ami.
+  La police est Signika. Les mascottes restent le Koala et le Diable.
+- **Barre du bas** : six icônes en couleur sans texte (Apprendre, Parties, Quêtes, Ligue, Fil d'actualité, Plus).
+- **Chemin** : pastilles en serpentin, coffres, épreuve légendaire (`.node.legend`), bandeau de module, tuiles à gauche, décor de saison
+  (neige en décembre). Le test de niveau (`.d-calib`) est en haut du chemin des cours qui en ont un.
+- **Leçon** : personnage et bulle, fiche de réponse qui glisse, éclair « COMBO x5 » tous les cinq et « PARFAIT » en fin de sans-faute.
+  Fin : Leçon parfaite, score, quêtes, série, coffre, potion, puis « Et maintenant ? ». Entrée et Espace font avancer ces écrans.
+- **Intérieur des leçons** (demande du 22/12/2026) : `interieur.js` enveloppe `renderQ`, `doCheck`, `drawOrder`, `drawTiles`, `tileAdd`,
+  `tileDel` et `quitLesson` sans toucher aux exercices ni aux règles. Titre court par format (`TITRE`), étiquettes « Nouvelle notion » et
+  « Erreur précédente », pavé de calcul ancré en bas avec ampoule d'indice, règle graduée pour les curseurs, mots qui volent vers les lignes.
+- **Remettre dans l'ordre** : glisser-déposer au doigt, à la souris ou aux flèches du clavier, jamais de boutons monter et descendre
+  (ils restent cachés dans la page car la télécommande s'en sert). Les mots d'une phrase se glissent aussi pour changer de place.
+- **Explication** : bonne réponse, fiche courte et bouton « Explique ma réponse » (page `#l-page`). Mauvaise réponse, explication toujours
+  visible. Réglage « Explication après une bonne réponse » dans Apparence (`S.settings.look.expl`, valeurs `bouton` ou `toujours`).
+- **Télécommande** (`body.tele-on`) : l'intérieur garde les lettres A B C D, l'explication visible et le curseur classique.
+- **Animations réduites** (`body.arc-calme`) : tout reste utilisable, sans éclair ni film.
+- **Test** : `tests/tduo.js`.
+
 ## Design Arcade (choix de Corentin, 24/09/2026)
 
 - Base visuelle : direction « Arcade » (fond marine #141432, titres en Baloo 2, grosses cartes colorées),
@@ -212,7 +239,7 @@ avec les mêmes durées de 8, 20 et 35 minutes (choix de Corentin).
 ## Tests
 
 Avant tout envoi : `tests/ci_smoke.js`, `tests/tall.js` pour chaque cours (`CID=...`), puis
-`tbackup tcloud tui tmissions tpratique tpro tmasc tpatri tarcade tconfort`. Ajouter chaque nouveau cours dans
+`tbackup tcloud tui tmissions tpratique tpro tmasc tpatri tarcade tconfort ttele ttele2 texpress texprat tmindmap tduo`. Ajouter chaque nouveau cours dans
 `.github/workflows/verification.yml` et relever les seuils de `tests/ci_smoke.js`.
 
 ## Publication : fusion automatique dans main (demande de Corentin, 24/09/2026)

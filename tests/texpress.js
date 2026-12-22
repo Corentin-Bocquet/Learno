@@ -89,7 +89,7 @@ if(lg[0]!=="legend"||lg[1]!==10)ko("express : epreuve legendaire non lancee "+JS
 E(`L=null;show("path")`);
 /* le bouton de l epreuve n est pas verrouille dans le chemin */
 E("renderPath()"); await wait(50);
-const verrous=doc.querySelectorAll("#sc-path .arc-card.arc-mod.lock").length, legendes=doc.querySelectorAll("#sc-path .arc-dot.legend.on").length;
+const verrous=doc.querySelectorAll("#sc-path .node.legend.lock").length, legendes=doc.querySelectorAll("#sc-path .node.legend.ouvert, #sc-path .node.legend.now, #sc-path .node.legend.done").length;
 if(verrous)ko("express : "+verrous+" modules encore verrouilles dans le chemin");
 if(legendes<nu.length)ko("express : "+legendes+" epreuves legendaires actives sur "+nu.length);
 /* les jeux ne piochent que dans les modules commences */

@@ -30,7 +30,7 @@ E("if(typeof authSkip==='function')authSkip()"); await wait(100);
 if(!/name="viewport" content="[^"]*maximum-scale=1/.test(html))ko("viewport sans maximum-scale=1 (zoom a la saisie)");
 if(!/touch-action:manipulation/.test(html))ko("touch-action:manipulation absent (zoom au double toucher)");
 if(/setTimeout\(function\(\)\{d\.classList\.remove\("arc-wait"\)\},6000\)/.test(html))ko("le masque de lancement se leve encore au bout de 6 s");
-if(!/arcLSpin/.test(html))ko("ecran de chargement anime absent");
+if(!/arcLY/.test(html))ko("ecran de chargement anime absent");
 
 /* 1. calculatrice */
 const C=[["2(3+4)",14],["2^10",1024],["200+10%",220],["√(16)+2²",8],["-2^2",-4],["log(1000)",3],["5(2+3)(1+1)",50],["(1+0,05)^2",1.1025],["3π",3*Math.PI]];

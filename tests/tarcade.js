@@ -35,12 +35,12 @@ if(!doc.body.classList.contains("arcade"))ko("classe arcade absente");
 const noms=[...doc.querySelectorAll("#mtabs .navitem")].map(b=>b.getAttribute("aria-label")||"");
 if([...doc.querySelectorAll("#mtabs .navitem")].some(b=>b.textContent.trim()))ko("la barre du bas affiche encore du texte sous les icones");
 console.log("barre du bas :",noms.join(" | "));
-["Jouer","Réviser","Ligue","Boutique","Plus"].forEach(n=>{ if(!noms.includes(n))ko("onglet absent : "+n); });
-if(noms.length!==5)ko("la barre du bas doit compter 5 cases, pas "+noms.length);
+["Apprendre","Parties","Quêtes","Ligue","Fil d'actualité","Plus"].forEach(n=>{ if(!noms.includes(n))ko("onglet absent : "+n); });
+if(noms.length!==6)ko("la barre du bas doit compter 6 cases, pas "+noms.length);
 E("moreTabs()"); await wait(40);
 const plus=[...doc.querySelectorAll("#mcard .arc-more button")].map(b=>b.textContent.trim());
 console.log("dans Plus :",plus.join(" | "));
-["Défis","Profil"].forEach(n=>{ if(!plus.includes(n))ko("onglet introuvable dans Plus : "+n); });
+["Boutique","Profil","Examen","Missions","Mes cours"].forEach(n=>{ if(!plus.includes(n))ko("onglet introuvable dans Plus : "+n); });
 E("closeModal()");
 /* zones de securite iPhone, verre liquide, pas d ancien design au lancement */
 if(!/#center\{padding-top:env\(safe-area-inset-top\)\}/.test(bloc))ko("marge du haut iPhone absente");
@@ -53,24 +53,21 @@ if(!doc.querySelector("#mt-course.arc-cpill"))ko("pastille du cours absente");
 
 /* 3. accueil et parcours, sur plusieurs cours */
 for(const cid of ["PATRI","MRC","POKER","NUTRI"]){
-  E(`S.active='${cid}';S.settings.pathView='cards';save();setTab('path')`); await wait(80);
+  E(`S.active='${cid}';save();setTab('path')`); await wait(80);
   const b=doc.getElementById("pathbody");
-  const cartes=b.querySelectorAll(".arc-mod").length, unites=E(`courseUnits('${cid}').length`);
-  const sections=["arc-streak","arc-chestrow"].filter(c=>b.querySelector("."+c)).length;
-  const jeux=b.querySelectorAll(".arc-play").length;
-  if(cartes!==unites)ko(cid+" : "+cartes+" cartes pour "+unites+" modules");
-  if(sections<2||jeux<4)ko(cid+" : accueil incomplet");
+  const cartes=b.querySelectorAll(".node.legend").length, unites=E(`courseUnits('${cid}').length`);
+  const coffres=b.querySelectorAll(".node.chest").length, fin=!!b.querySelector(".pex-end")&&!!b.querySelector(".mm-end");
+  if(cartes!==unites)ko(cid+" : "+cartes+" epreuves legendaires pour "+unites+" modules");
+  if(coffres<unites||!fin)ko(cid+" : chemin sans ses coffres ou sans l examen et la mind map ("+coffres+")");
   if(b.querySelector('[onclick^="setCourse"]'))ko(cid+" : les puces de cours encombrent encore l accueil");
-  E("arcView('snake')"); await wait(60);
   const noeuds=b.querySelectorAll(".node").length;
   if(!noeuds)ko(cid+" : chemin vide");
   if(E(`needsCalib('${cid}')`)&&!/Où en es-tu vraiment/.test(b.textContent))ko(cid+" : test de niveau masqué");
-  console.log(" ",cid,"cartes",cartes,"| noeuds du chemin",noeuds,"| jeux",jeux);
-  E("arcView('cards')");
+  console.log(" ",cid,"epreuves",cartes,"| noeuds du chemin",noeuds,"| coffres",coffres);
 }
 E("arcCourses()"); await wait(60);
-console.log("sélecteur de cours :",doc.querySelectorAll("#mcard .arc-crow").length,"cours");
-if(doc.querySelectorAll("#mcard .arc-crow").length<10)ko("sélecteur de cours incomplet");
+console.log("sélecteur de cours :",doc.querySelectorAll(".pc").length,"cours");
+if(doc.querySelectorAll(".pc").length<10)ko("sélecteur de cours incomplet");
 E("closeModal()");
 
 /* 3 bis. la lecon s affiche avant le quiz, et on peut la passer */
@@ -179,7 +176,7 @@ if(!doc.querySelector("#mcard .arc-mclose"))ko("pas de croix pour fermer la leç
 E("closeModal()");
 
 /* 6. ligue, boutique, défis, réviser, profil */
-const ecrans={league:".arc-cups",shop:".shopit .si img",quests:".quest .qi img",review:".arc-games",profile:".arc-goalcard"};
+const ecrans={league:".arc-cups svg",shop:".shopit .si svg",quests:".quest .qi svg",review:".d-jeux .dg-c",profile:".dp .p-h"};
 E("setTab('profile')"); await wait(60);
 const acc=doc.querySelectorAll("#profilebody > details.arc-acc").length;
 console.log("profil rangé :",acc,"sections repliables | réglages en grille :",!!doc.querySelector("#profilebody .arc-setgrid"));
@@ -225,7 +222,9 @@ console.log("animation de coffre :",!!fx,"| récompense :",fx?fx.querySelector("
 if(!fx)ko("pas d'animation à l'ouverture du coffre");
 if(fx)fx.remove();
 E("setTab('league')"); await wait(40);
-if(doc.querySelectorAll("#leaguebody .arc-trophy").length<6)ko("trophées des divisions absents");
+E("duoDivisions()"); await wait(40);
+if(doc.querySelectorAll(".d-div svg").length<6)ko("trophées des divisions absents");
+E("duoRetour()");
 const fallback=E("COURSES.filter(c=>!/arc-cb/.test(badgeSVG(c.id,40))).map(c=>c.id)");
 if(fallback.length)ko("icônes de cours non refaites : "+fallback.join(","));
 /* demande du 24/09/2026 : la bonne reponse n est pas la plus longue, vrai/faux equilibre,
@@ -276,7 +275,7 @@ if(avance)ko(avance+" questions portent sur une leçon pas encore faite");
     arcLookOpen(); r.panel=!!document.querySelector('#mcard .arc-amb'); arcLook('amb','nuit'); arcLook('fs','g'); arcLook('motion','reduit');
     r.amb=getComputedStyle(document.body).getPropertyValue('--bg').trim(); r.calme=document.body.classList.contains('arc-calme');
     r.saved=S.settings.look.amb==='nuit'&&S.settings.look.fs==='g'; arcLook('reset','1'); r.reset=S.settings.look.amb==='marine'&&!document.body.classList.contains('arc-calme'); closeModal();
-    renderNav(); r.side=document.querySelectorAll('#side .navitem .arc-glass').length;
+    renderNav(); r.side=document.querySelectorAll('#side .navitem .ic svg').length;
     S.courses.MRC.lessons=JSON.parse(sv); S.active=c; setTab('path'); return JSON.stringify(r); })()`);
   const r=JSON.parse(st); console.log("calcul, apparence :",st);
   if(!r.ready)ko("jeu Calcul : pas pret apres 3 lecons de MRC");
@@ -285,7 +284,7 @@ if(avance)ko(avance+" questions portent sur une leçon pas encore faite");
   if(!r.panel)ko("Apparence : le panneau ne s ouvre pas");
   if(!r.calme)ko("Apparence : animations reduites sans effet");
   if(!r.saved||!r.reset)ko("Apparence : reglages non enregistres ou non remis a zero");
-  if(r.side<5)ko("barre laterale : icones verre liquide absentes");
+  if(r.side<5)ko("barre laterale : icones absentes");
 }
 
 /* 04/12/2026 : recherche reliee, cours a revoir, double toucher en fin de lecon */
@@ -304,6 +303,6 @@ if(avance)ko(avance+" questions portent sur une leçon pas encore faite");
 }
 console.log("cours :",E("COURSES.length"),"| unités :",E("UNITS.length"),"| exercices :",E("EXOS.length"));
 
-console.log("\nERREURS:",errs.length,errs.slice(0,8));
+console.log("\nERREURS:",errs.length,errs.slice(0,40));
 process.exit(0);
 })();
