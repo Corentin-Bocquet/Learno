@@ -25,7 +25,7 @@
   /* les cartes se partagent la hauteur libre, sans jamais obliger a defiler */
   function paires(w){ const g=q1(".mgrid",w), n=g?Math.ceil(g.children.length/2):0; if(!n||!w.clientHeight||tele())return; const cs=getComputedStyle(w), h=w.clientHeight-(g.offsetTop-w.offsetTop+w.scrollTop)-parseFloat(cs.paddingBottom||0)-14*(n-1); g.style.gridAutoRows=`minmax(${Math.floor(Math.max(62,Math.min(158,h/n)))}px,auto)`; }
   /* la correction ne fait pas bouger la question : les marges souples deviennent fixes */
-  function fige(){ const w=$i("qwrap"); if(!w||tele())return; qa(":scope>*",w).map(e=>[e,getComputedStyle(e)]).map(([e,c])=>[e,c.marginTop,c.marginBottom]).forEach(([e,a,b])=>{ if(/px$/.test(a)){ e.style.marginTop=a; e.style.marginBottom=b; } }); }
+  function fige(){ const w=$i("qwrap"); if(!w||!w.clientHeight||tele())return; qa(":scope>*",w).map(e=>[e,getComputedStyle(e)]).map(([e,c])=>[e,c.marginTop,c.marginBottom]).forEach(([e,a,b])=>{ if(/px$/.test(a)){ e.style.marginTop=a; e.style.marginBottom=b; } }); }
   function montre(cb){ const w=$i("qwrap"), g=q1(".choice.good,.fitcard.good,.swcard.good,.thumbcard.good",w); if(!g||tele()||/sort|match/.test(A.ex.t))return; const d=boite(g).bottom+12-(boite(les).bottom-cb.offsetHeight); w.style.paddingBottom=cb.offsetHeight+18+"px"; if(d>0&&w.scrollBy)w.scrollBy({top:d,behavior:calme()?"auto":"smooth"}); }
   const deborde=w=>w.clientHeight>0&&w.scrollHeight>w.clientHeight+2;
 
